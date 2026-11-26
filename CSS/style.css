@@ -1,0 +1,11 @@
+form{
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    /* padding: 300px; */
+}
+
+input{
+    border-radius: 100px ;
+    border: 4px solid #ff4a4a;
+}
