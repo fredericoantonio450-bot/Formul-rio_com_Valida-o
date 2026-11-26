@@ -9,6 +9,7 @@ form.addEventListener("submit", function (event) {
 
   // Validação do nome
   function validarNome() {
+    
     let nomeUsuario = nome.value.trim();
 
     if(nomeUsuario === string){
@@ -23,6 +24,7 @@ form.addEventListener("submit", function (event) {
     else if(!/^[A-Za-zÀ-ÿ\s]+$/.test(nomeUsuario)){
       console.log("<p style='color: red;'>nome inválido.</p>")
     }
+
   }
 
 
