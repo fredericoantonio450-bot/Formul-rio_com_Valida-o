@@ -8,4 +8,11 @@ form{
 input{
     border-radius: 100px ;
     border: 4px solid #ff4a4a;
+    
+}
+
+input:hover{
+    transition: 0.5s;
+    background-color: #ff4a4a;
+    color: #fff;
 }
