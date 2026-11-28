@@ -9,12 +9,14 @@ form.addEventListener('submit',  (event) => {
   event.preventDefault(); // É justamente para evitar que o formulário seja enviado automaticamente
 
   let mensagemDeErro = document.querySelector("#mensagemDeErro");
-  let mensagemDeSucesso  = document.querySelector("# mensagemDeSucesso");
+  let mensagemDeSucesso  = document.querySelector("#mensagemDeSucesso");
+  let enviarFormulario = true;
+
   // Validação do nome
   function validarNome() {
     
     let nomeUsuario = nome.value.trim();
-    let enviarFormulario = true;
+
 
     if(nomeUsuario === "" || nomeUsuario === null  || nomeUsuario === undefined || nomeUsuario.length === 0 || nomeUsuario === Number){
      mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome válido.";
@@ -39,16 +41,18 @@ form.addEventListener('submit',  (event) => {
 
     }
   }
-
+ 
+  validarNome(); 
 // Validação do número do celular 
 
 function validarTelefone() {
 
   let numeroCelular = telefone.value.trim();
 
+  validarTelefone();
 }
 
-// Validação do Email
+// Validação do EMAIL
 
 function validarEmail() {
 
@@ -59,9 +63,9 @@ function validarEmail() {
 
 
   if(emailRegex.test(emailUsuario)){
-    mensagemDeErro.textContent = "O email é invalido";
+    mensagemDeSucesso.textContent = "O email é válido";
   } else {
-    mensagemDeSucesso.textContent = "Por favor, insira um endereço de e-mail válido.";
+    mensagemDeErro.textContent = "Por favor, insira um endereço de e-mail válido.";
   } 
   
   if(!emailRegex.test(emailUsuario)){
@@ -69,7 +73,8 @@ function validarEmail() {
   } else {
     mensagemDeSucesso.textContent = "O email é valido";
   }
-
+ 
+  validarEmail();
 }
 
 });
