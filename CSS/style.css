@@ -89,3 +89,13 @@ label{
     font-size: 14px;
     font-weight: 400;
 }
+
+/* Mensagem de Erro e Sucesso*/
+
+.mensagem-erro {
+    color: red;
+}
+
+.mensagem-sucesso {
+    color: green;
+}
