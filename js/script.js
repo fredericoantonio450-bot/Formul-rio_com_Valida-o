@@ -3,6 +3,7 @@ const nome = document.querySelector("#nome");
 const telefone = document.querySelector("#telefone");
 const email = document.querySelector("#email");
 const cpf = document.querySelector("#cpf");
+const data = document.querySelector("#dataNascimento");
 
 form.addEventListener('submit',  (event) => {
 
@@ -113,6 +114,8 @@ function validarTelefone() {
 }
 
 validarTelefone();
+
+
 // Validação do EMAIL
 
 function validarEmail() {
@@ -140,4 +143,25 @@ function validarEmail() {
  
 }
   validarEmail();
+
+  // Validar Data 
+
+  function validarData() {
+
+    let dataUsuario = data.value;
+
+    const dataRegex = /^(\d{2})\/(\d{2})\/(\d{4})$/; // Verificando o formato da data
+
+    if(!dataRegex.test(dataUsuario)) {
+      enviarFormulario = false;
+      mensagemDeErro.textContent = "A data de nascimento não pode ser no futuro."
+    } else {
+      enviarFormulario = true;
+    }
+
+}
+validarData();
+
+
 });
+
