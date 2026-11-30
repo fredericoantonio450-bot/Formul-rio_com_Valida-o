@@ -53,11 +53,11 @@ form.addEventListener('submit',  (event) => {
 
   function validarCPF(){
 
-    let cpfUsuario = cpf.value.replace(/\D/g, '').slice(0, 11); // Utilização do replace para descarecterização do interna do caracteres
+    let cpfUsuario = cpf.value.replace(/\D/g, '').slice(0, 12); // Utilização do replace para descarecterização do interna do caracteres
     let cpfRegex = /^(\d)\1{10}$/; // Método para Barra a sequência de cpf com 11 números iguais ex: 111.111.111-11
     
 
-    if(cpfUsuario == "" || cpfUsuario.length !== 11 ||cpfRegex.test(cpfUsuario)){
+    if(cpfUsuario === "" || cpfUsuario.length < 11 ||cpfRegex.test(cpfUsuario)){
       return false;
       mensagemDeErro.textContent = "CPF digitado incorretamente, Por favor digite novemente o CPF corretamente";
 
@@ -103,12 +103,13 @@ form.addEventListener('submit',  (event) => {
 
 function validarTelefone() {
 
-  let numeroUsuario = telefone.replace(/\D/g, '').slice(0 , 11);
+  let numeroUsuario = telefone.value.replace(/\D/g, '').slice(0 , 12);
+  let numeroUsuarioRegex = /^(?!.*(\d)\1{7,})\(?[1-9]{2}\)?\s?(?:9\d{4}|\d{4})-?\d{4}$/;
 
-  if(numeroUsuario == "" || numeroUsuario !== 11 || numeroUsuario !== isNaN(numeroUsuario)){
+  if(numeroUsuario === "" || numeroUsuario.length !== 11 || numeroUsuarioRegex.test(numeroUsuario) ){
 
-    mensagemDeErro.textContent = "Telfone digitado incorretamente";
     return false
+    mensagemDeErro.textContent = "Telfone digitado incorretamente";
 
   } else {
     return true;
@@ -156,8 +157,11 @@ function validarEmail() {
     const dataRegex = /^(\d{2})\/(\d{2})\/(\d{4})$/; // Verificando o formato da data
 
     if(!dataRegex.test(dataUsuario)) {
+      
       mensagemDeErro.textContent = "A data de nascimento não pode ser no futuro."
       return false;
+     
+
     } else {
       enviarFormulario = true;
     }
