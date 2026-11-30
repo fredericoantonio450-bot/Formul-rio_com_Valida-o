@@ -18,29 +18,32 @@ form.addEventListener('submit',  (event) => {
 
 
     if(nomeUsuario === "" || nomeUsuario === null  || nomeUsuario === undefined || nomeUsuario.length === 0){
-     mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome válido.";
-     enviarFormulario = false;
+      return false
+      mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome válido.";
     } 
-    else if(!isNaN(nomeUsuario)){
-      mensagemDeErro.textContent = "O campo não pode conter números";
+    else if(!isNaN(nomeUsuario)){ // SE O USUARIO COLOCOU NÚMERO PURO, ELE NÃO PASSA, VAI SER BLOQUEADO
+      return false;
+      mensagemDeErro.textContent = "O nome não pode conter apenas números";
+      
+    } else if(/\d/.test(nomeUsuario)){ // O USUARIO COLOCOU O NOME COM NÚMEROS EX: FREDERICO122, ELE É BLOQUEADO
+        return false;
+        mensagemDeErro.textContent = "O nome não pode conter números.";
     }
     else if(nomeUsuario.length < 3){
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com pelo menos 3 caracteres.";
-      enviarFormulario = false;
+      return false
     }
     else if(nomeUsuario.length > 50){
+      return false
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com no máximo 50 caracteres.";
-      enviarFormulario = false;
+    
     }
     else if(!/^[A-Za-zÀ-ÿ\s]+$/.test(nomeUsuario)){
+      return false
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com letras e espaços apenas.";
-      enviarFormulario = false;
-    }
-
-    if (!enviarFormulario){
-
-      event.preventDefault();
-
+    } else {
+      return true;
+      mensagemDeSucesso.textContent = "Nome válido";
     }
   }
  
@@ -55,12 +58,12 @@ form.addEventListener('submit',  (event) => {
     
 
     if(cpfUsuario == "" || cpfUsuario.length !== 11 ||cpfRegex.test(cpfUsuario)){
-
-      event.preventDefault();
+      return false;
       mensagemDeErro.textContent = "CPF digitado incorretamente, Por favor digite novemente o CPF corretamente";
+
     }
     else {
-      enviarFormulario = true;
+      return true;
     }
    
     let soma = 0;
@@ -104,13 +107,13 @@ function validarTelefone() {
 
   if(numeroUsuario == "" || numeroUsuario !== 11 || numeroUsuario !== isNaN(numeroUsuario)){
 
-    enviarFormulario = false;
     mensagemDeErro.textContent = "Telfone digitado incorretamente";
+    return false
 
+  } else {
+    return true;
   }
-  else {
-    enviarFormulario = true;
-  }
+
 }
 
 validarTelefone();
@@ -128,11 +131,11 @@ function validarEmail() {
 
   if(emailRegex.test(emailUsuario)){
         mensagemDeSucesso.textContent = "O email é válido";
-        enviarFormulario; 
+        return false;
     
   } else {
     mensagemDeErro.textContent = "Por favor, insira um endereço de e-mail válido.";
-    enviarFormulario = false;
+    return false;
   } 
   
   if(!emailRegex.test(emailUsuario)){
@@ -153,8 +156,8 @@ function validarEmail() {
     const dataRegex = /^(\d{2})\/(\d{2})\/(\d{4})$/; // Verificando o formato da data
 
     if(!dataRegex.test(dataUsuario)) {
-      enviarFormulario = false;
       mensagemDeErro.textContent = "A data de nascimento não pode ser no futuro."
+      return false;
     } else {
       enviarFormulario = true;
     }
