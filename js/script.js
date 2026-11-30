@@ -6,8 +6,6 @@ const cpf = document.querySelector("#cpf");
 
 form.addEventListener('submit',  (event) => {
 
-  event.preventDefault(); // É justamente para evitar que o formulário seja enviado automaticamente
-
   let mensagemDeErro = document.querySelector("#mensagemDeErro");
   let mensagemDeSucesso  = document.querySelector("#mensagemDeSucesso");
   let enviarFormulario = true;
@@ -18,9 +16,12 @@ form.addEventListener('submit',  (event) => {
     let nomeUsuario = nome.value.trim();
 
 
-    if(nomeUsuario === "" || nomeUsuario === null  || nomeUsuario === undefined || nomeUsuario.length === 0 || nomeUsuario === Number){
+    if(nomeUsuario === "" || nomeUsuario === null  || nomeUsuario === undefined || nomeUsuario.length === 0){
      mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome válido.";
      enviarFormulario = false;
+    } 
+    else if(!isNaN(nomeUsuario)){
+      mensagemDeErro.textContent = "O campo não pode conter números";
     }
     else if(nomeUsuario.length < 3){
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com pelo menos 3 caracteres.";
@@ -59,13 +60,16 @@ function validarEmail() {
   let emailUsuario= email.value.trim();
 
   // Padrão de Email é TEXTO.NUMBER.@.TEXTO[gmail].".COM"
-  const emailRegex = /^(?=.*[a-zA-Z])(?=.*\d)[^\s@]+@[^\s@]+\.[^\s@]+$/; // [a-zA-Z] é justamente verificar se existe pelo menos uma letra, e [0-9] é justamente verificar se existe pelo menos um número. O restante do padrão é justamente para verificar se o email está no formato correto.
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Validação de Email.
 
 
   if(emailRegex.test(emailUsuario)){
-    mensagemDeSucesso.textContent = "O email é válido";
+        mensagemDeSucesso.textContent = "O email é válido";
+        enviarFormulario;
+    
   } else {
     mensagemDeErro.textContent = "Por favor, insira um endereço de e-mail válido.";
+    enviarFormulario = false;
   } 
   
   if(!emailRegex.test(emailUsuario)){
