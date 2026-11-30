@@ -138,7 +138,6 @@ function validarEmail() {
     mensagemDeSucesso.textContent = "O email é valido";
   }
  
-  validarEmail();
 }
-
+  validarEmail();
 });
