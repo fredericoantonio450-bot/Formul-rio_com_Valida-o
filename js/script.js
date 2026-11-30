@@ -44,6 +44,57 @@ form.addEventListener('submit',  (event) => {
   }
  
   validarNome(); 
+
+  // Validar CPF 
+
+  function validarCPF(){
+
+    let cpfUsuario = cpf.value.replace(/\D/g, '').slice(0, 11); // Utilização do replace para descarecterização do interna do caracteres
+    let cpfRegex = /^(\d)\1{10}$/; // Método para Barra a sequência de cpf com 11 números iguais ex: 111.111.111-11
+    
+
+    if(cpfUsuario == "" || cpfUsuario.length !== 11 ||cpfRegex.test(cpfUsuario)){
+
+      event.preventDefault();
+      mensagemDeErro.textContent = "CPF digitado incorretamente, Por favor digite novemente o CPF corretamente";
+    }
+    else {
+      enviarFormulario = true;
+    }
+   
+    let soma = 0;
+
+    for (let i = 0; i < 9; i++) {
+        soma += parseInt(cpfUsuario.charAt(i)) * (10 - i);
+    }
+
+    let resto = (soma * 10) % 11;
+
+    if (resto === 10 || resto === 11) resto = 0;
+    if (resto !== parseInt(cpfUsuario.charAt(9))) {
+        return false;
+    }
+
+    // 4. Cálculo do segundo dígito verificador (11º número)
+    soma = 0;
+
+    for (let i = 0; i < 10; i++) {
+        soma += parseInt(cpfUsuario.charAt(i)) * (11 - i);
+    }
+
+    resto = (soma * 10) % 11;
+
+    if (resto === 10 || resto === 11) resto = 0;
+    if (resto !== parseInt(cpfUsuario.charAt(10))) {
+        return false;
+    }
+
+    // Se passou por todas as barreiras, o CPF é válido
+    return true;
+  }
+
+  validarCPF();
+
 // Validação do número do celular 
 
 function validarTelefone() {
@@ -65,7 +116,7 @@ function validarEmail() {
 
   if(emailRegex.test(emailUsuario)){
         mensagemDeSucesso.textContent = "O email é válido";
-        enviarFormulario;
+        enviarFormulario; 
     
   } else {
     mensagemDeErro.textContent = "Por favor, insira um endereço de e-mail válido.";
