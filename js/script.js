@@ -99,11 +99,20 @@ form.addEventListener('submit',  (event) => {
 
 function validarTelefone() {
 
-  let numeroCelular = telefone.value.trim();
+  let numeroUsuario = telefone.replace(/\D/g, '').slice(0 , 11);
 
-  validarTelefone();
+  if(numeroUsuario == "" || numeroUsuario !== 11 || numeroUsuario !== isNaN(numeroUsuario)){
+
+    enviarFormulario = false;
+    mensagemDeErro.textContent = "Telfone digitado incorretamente";
+
+  }
+  else {
+    enviarFormulario = true;
+  }
 }
 
+validarTelefone();
 // Validação do EMAIL
 
 function validarEmail() {
