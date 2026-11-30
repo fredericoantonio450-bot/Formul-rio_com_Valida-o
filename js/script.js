@@ -18,32 +18,38 @@ form.addEventListener('submit',  (event) => {
 
 
     if(nomeUsuario === "" || nomeUsuario === null  || nomeUsuario === undefined || nomeUsuario.length === 0){
-      return false
+    
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome válido.";
+      return false
     } 
     else if(!isNaN(nomeUsuario)){ // SE O USUARIO COLOCOU NÚMERO PURO, ELE NÃO PASSA, VAI SER BLOQUEADO
-      return false;
+      
       mensagemDeErro.textContent = "O nome não pode conter apenas números";
+      return false
       
     } else if(/\d/.test(nomeUsuario)){ // O USUARIO COLOCOU O NOME COM NÚMEROS EX: FREDERICO122, ELE É BLOQUEADO
-        return false;
+        
         mensagemDeErro.textContent = "O nome não pode conter números.";
+        return false
     }
     else if(nomeUsuario.length < 3){
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com pelo menos 3 caracteres.";
       return false
     }
     else if(nomeUsuario.length > 50){
-      return false
+      
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com no máximo 50 caracteres.";
+      return false
     
     }
     else if(!/^[A-Za-zÀ-ÿ\s]+$/.test(nomeUsuario)){
-      return false
+      
       mensagemDeErro.textContent = "Nome inválido. Por favor, insira um nome com letras e espaços apenas.";
+      return false
     } else {
-      return true;
+      
       mensagemDeSucesso.textContent = "Nome válido";
+      return false
     }
   }
  
@@ -58,8 +64,9 @@ form.addEventListener('submit',  (event) => {
     
 
     if(cpfUsuario === "" || cpfUsuario.length < 11 ||cpfRegex.test(cpfUsuario)){
-      return false;
+      
       mensagemDeErro.textContent = "CPF digitado incorretamente, Por favor digite novemente o CPF corretamente";
+      return false
 
     }
     else {
@@ -108,8 +115,9 @@ function validarTelefone() {
 
   if(numeroUsuario === "" || numeroUsuario.length !== 11 || numeroUsuarioRegex.test(numeroUsuario) ){
 
-    return false
+   
     mensagemDeErro.textContent = "Telfone digitado incorretamente";
+    return false
 
   } else {
     return true;
