@@ -99,3 +99,71 @@ label{
 .mensagem-sucesso {
     color: green;
 }
+
+/* Checkbox - Termos e condicoes */
+.termos{
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    width: 528px;
+    /* Legenda */
+    label{
+        font-size: 16px;
+        font-weight: 400;
+        color: #57534E;
+    }
+
+    a{
+        text-decoration: none;
+        color: #E43A12;
+        font-weight: 500;
+    }
+}
+
+/* ID do checkbox */
+#aceite{
+    width: 24px;
+    height: 24px;
+    accent-color: #E93612;
+    cursor: pointer;
+}
+
+
+.botoes{
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.botoes button{
+    height: 48px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Botao cancelar */
+.botoes button[type="reset"] {
+    background-color: #fff;
+    color: #E43A12;
+    border:1px solid #E43A12;
+
+    width: 123px;
+    cursor: pointer;
+}
+
+/* Botao Fazer inscricao */
+.botoes button[type="submit"] {
+    background-color: #E43A12;
+    color: #fff;
+    border: none;
+    
+    width: 169px;
+    cursor: pointer;
+}
+
+.botoes button[type="submit"]:hover{
+    background-color: #cd2a05;
+}
