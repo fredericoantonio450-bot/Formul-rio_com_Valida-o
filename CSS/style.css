@@ -167,3 +167,20 @@ label{
 .botoes button[type="submit"]:hover{
     background-color: #cd2a05;
 }
+
+.ilustracao{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#estudante-img{
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
+}
+
+#logo-img{
+    width: 212.25px;
+    height: 26.49px;
+}
