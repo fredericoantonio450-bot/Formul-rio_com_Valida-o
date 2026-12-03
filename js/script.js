@@ -117,6 +117,7 @@ form.addEventListener('submit', (event) => {
     // Número de celular brasileiro: DDD + 9 dígitos
     let numeroUsuarioRegex = /^[1-9]{2}9\d{8}$/;
 
+
     if (
       numeroUsuario === "" ||
       !numeroUsuarioRegex.test(numeroUsuario) ||
